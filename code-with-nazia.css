@@ -1,0 +1,81 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #708fd4;
+    font-family: monospace;
+}
+.filter{
+    position: absolute;
+    left: -9999px;
+}
+.radio-boxes{
+    display: flex;
+    align-items: center;
+}
+.radios{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    filter: url("#gooeyness");
+}
+.radio{
+    width: 60px;
+    height: 60px;
+    border: 16px solid #ccc;
+    border-radius: 50%;
+    margin: 10px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.8s ease;
+    appearance: none;
+}
+.radio.active{
+    border-color: #fff;
+}
+.ball{
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    left: 23px;
+    top: 23px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translateY(-80px);
+    transition: transform 0.8s ease;
+}
+.ball.pos0{
+    transform: translateY(0);
+}
+.ball.pos1{
+    transform: translateY(80px);
+}
+.ball.pos2{
+    transform: translateY(160px);
+}
+.ball.pos3{
+    transform: translateY(240px);
+}
+.labels{
+    margin-left: 10px;
+}
+.label{
+    display: flex;
+    align-items: center;
+    height: 80px;
+    font-size: 28px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.8s ease;
+}
+.label.active{
+    color: #fff;
+}

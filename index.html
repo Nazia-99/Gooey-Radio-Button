@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gooey Radio Buttons</title>
+
+  <link rel="stylesheet" href="code-with-nazia.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <svg class="filter" version="1.1">
+       <defs>
+            <filter id="gooeyness">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"></feGaussianBlur>
+
+                <feColorMatrix in="blur" 
+                               mode="matrix"
+                               values="1 0 0 0 0
+                                       0 1 0 0 0
+                                       0 0 1 0 0
+                                       0 0 0 20 -10"
+                                result="gooey"></feColorMatrix>
+
+                <feComposite in="SourceGraphic" in2="gooey" operator="atop"></feComposite>
+            </filter>
+       </defs>
+    </svg>
+
+
+    <div class="radio-boxes">
+        <div class="radios">
+            <input type="radio" name="radio" id="radio1" class="radio">
+            <input type="radio" name="radio" id="radio2" class="radio">
+            <input type="radio" name="radio" id="radio3" class="radio">
+            <input type="radio" name="radio" id="radio4" class="radio">
+
+        <div class="ball"></div>
+
+        </div>
+
+        <div class="labels">
+            <label for="radio1" class="label">HTML</label>
+            <label for="radio2" class="label">Css</label>
+            <label for="radio3" class="label">JavaScript</label>
+            <label for="radio4" class="label">Frontend</label>
+
+        </div>
+    </div>
+
+    <script>
+        const radios = document.querySelectorAll('.radio');
+const labels = document.querySelectorAll('.label');
+const ball = document.querySelector('.ball');
+
+let prevRadio = null;
+let prevLabel = null;
+
+radios.forEach((radio, index) => {
+
+  radio.addEventListener('click', () => {
+
+    if(prevRadio){
+      prevRadio.classList.remove('active');
+    }
+
+    if(prevLabel){
+      prevLabel.classList.remove('active');
+    }
+
+    radio.classList.add('active');
+    labels[index].classList.add('active');
+
+    prevRadio = radio;
+    prevLabel = labels[index];
+
+    ball.className = `ball pos${index}`;
+  });
+
+});
+    </script>
+</body>
+</html>
